@@ -1,0 +1,703 @@
+/* ==========================
+   RESET / BASE
+========================== */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Roboto", sans-serif;
+  background: #0e0e0e;
+  color: #fff;
+  display: flex;
+  min-height: 100vh;
+}
+/* ==========================
+   SIDEBAR
+========================== */
+.sidebar {
+	  font-family: 'Roboto', sans-serif;
+  font-weight: 400; /* normal */
+
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 250px;
+  background: #141414;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease;
+  z-index: 100;
+  margin-top: 60px; /* deja espacio para el header */
+  height: calc(100% - 60px);
+}
+
+.nav-menu ul {
+  list-style: none;
+  width: 100%;
+}
+
+.nav-menu li {
+  padding-left: 15px;
+}
+.nav-menu a.active {
+  color: #EBEBEB;
+  font-weight: 700;
+}
+.nav-menu a {
+  display: flex;  font-weight: 500; /* medio como en YouTube */
+
+  align-items: center;
+  color: #ccc;
+  text-decoration: none;
+  padding: 10px;
+  transition: all 0.3s;
+}
+
+.nav-menu li:hover {
+  background: #1f1f1f;
+  color: #EBEBEB;
+}
+
+.nav-menu img {
+  width: 22px;
+  height: 22px;
+  margin-right: 10px;
+  filter: brightness(0) invert(1);
+}
+
+.btn-login {
+  background: #00a1d6;
+  border: none;
+  padding: 10px;
+  color: #EBEBEB;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  margin: 10px;
+  transition: 0.3s;
+}
+
+.btn-login:hover {
+  background: #0088b3;
+}
+
+.copy {
+  font-size: 1rem;
+  line-height: 17px;
+  text-align: justify;
+  color: #EBEBEB;
+  padding: 12px;  font-family: 'Roboto', sans-serif;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 10px;
+  letter-spacing: 0.3px;
+}
+
+/* ==========================
+   MAIN CONTENT
+========================== */
+.main-content {
+  margin-left: 50px;
+  width: calc(100% - 50px);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ==========================
+   HEADER (ESTILO BILIBILI)
+========================== */
+.main-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #ffffff0d;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #222;
+  z-index: 200;
+  height: 60px;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 25px;
+}
+
+.logo-link img {
+  width: 130px;
+}
+
+/* === Buscador === */
+.search-wrapper {
+  position: relative; /* clave: permite ubicar loader y resultados relativos al input */
+  width: 100%;
+  max-width: 500px;
+
+}
+.search-container {
+  display: flex;
+  align-items: center;
+  background: #1f1f1f;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 36px;
+  position: relative;
+}
+
+.search-container input {
+  flex: 1;
+  padding: 6px 10px; /* 🔹 menos padding */
+  border: none;height: 36px;
+  outline: none;
+   background: #1f1f1f;
+  color: #fff;
+  font-size: 0.9rem; /* 🔹 un poco más compacto */
+}
+
+.search-btn {
+  background: #141414;
+  border: none;
+  padding: 10px 14px; /* 🔹 menos relleno */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.3s;
+  border-radius: 0 20px 20px 0; /* 🔹 coincide con el borde del contenedor */
+}
+
+.search-btn img {
+  width: 20px;
+  height: 20px;
+  filter: brightness(0) invert(1);
+}
+
+#jujutsu {
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  right: 50px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  display: none;
+}
+
+/* Si es una animación de carga, puedes poner un GIF o un spinner */
+#jujutsu.active {
+  display: block;
+}
+
+/* === RESULTADOS === */
+#conResu {
+  background: #fff;
+  position: absolute;
+  top: 42px; /* justo debajo del input */
+  left: 0;
+  width: 100%;
+  border-radius: 10px;
+  border: solid 1px rgba(210, 207, 207, 0.8);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  font-family: 'Roboto', sans-serif;
+  z-index: 99;
+  display: none; /* oculto hasta que haya resultados */
+  overflow: hidden;
+  max-height: 280px; /* si hay muchos resultados */
+  overflow-y: auto;
+}
+
+/* Muestra resultados cuando hay contenido */
+#conResu.active {
+  display: block;
+}
+
+/* Cada resultado */
+#conResu div {
+  padding: 10px 12px;
+  color: #111;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#conResu div:hover {
+  background: #f3f3f3;
+}
+
+
+/* === Usuario === */
+.user-info {
+  display: flex;
+  align-items: center;
+}
+
+.user-info img {
+  width: 32px; 
+  cursor:pointer;
+  height: 32px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.user-info .button {
+  background: #00a1d6;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 20px;
+  color: white;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #0088b3;
+}
+
+/* === Botones móviles === */
+.mobile-menu-toggle,
+.mobile-search-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.mobile-menu-toggle img,
+.mobile-search-toggle img {
+  width: 28px;
+  height: 28px;
+  filter: brightness(0) invert(1);
+}
+
+/* ==========================
+   MAIN / ANIME GRID
+========================== */
+#espFoo {
+  width: 100%;
+  background: rgba(247, 249, 249, 0.05);
+  padding: 90px 25px 50px 215px;
+  overflow: hidden;
+}
+
+.anime-container {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  min-height: calc(100vh - 90px);
+  box-sizing: border-box;
+  padding: 0px 15px 0px;
+  display: flex;
+  flex-direction: column;
+}
+
+.anime-section {
+  width: 100%;
+  
+  box-sizing: border-box;
+  flex: 1; padding-bottom: 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.anime-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(100% / 6 - 15px), 1fr));
+  gap: 15px;
+  width: 100%;
+}
+
+
+.section-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  padding-left: 8px;
+  color: #EBEBEB;
+}
+
+
+
+/* === Tarjeta === */
+.anime-card {
+  background: #181818;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.anime-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.anime-card a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* === Imagen === */
+.anime-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.anime-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s;
+}
+
+.anime-card:hover .anime-thumb img {
+  transform: scale(1.05);
+}
+
+/* === Duración === */
+.anime-duration {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font-size: 0.8rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* === Info === */
+.anime-info {
+  padding: 10px;
+}
+
+.anime-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #EBEBEB;
+  line-height: 1.3;
+  margin-bottom: 5px;
+  -ms-text-overflow:ellipsis;
+	text-overflow:ellipsis;
+	overflow:hidden;
+	white-space:nowrap;
+}
+
+.anime-meta {
+  display: flex;
+  align-items: center;
+  font-size: 0.8rem;
+  color: #aaa;
+  margin-bottom: 3px;
+}
+
+.icon-view {
+  width: 14px;
+  height: 14px;
+  margin-right: 4px;
+  filter: brightness(0) invert(1);
+}
+
+.anime-date {
+  font-size: 0.75rem;
+  color: #777;
+}
+
+.skeleton {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #1e1e1e 25%,
+    #2a2a2a 37%,
+    #1e1e1e 63%
+  );
+  background-size: 400% 100%;
+  animation: skeleton-loading 1.4s ease infinite;
+  border-radius: 6px;
+  z-index: 2;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+/* Al cargar la imagen, quitamos el skeleton */
+.lazy-img {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 3;
+}
+
+.lazy-img.loaded {
+  opacity: 1;
+}
+
+.anime-thumb {
+  position: relative;
+  overflow: hidden;
+}
+
+/* ==========================
+   FOOTER
+========================== */
+footer {
+  margin-top: auto;
+  background: #111;
+  padding: 20px;
+  text-align: center;
+  border-top: 1px solid #222;
+  display: none;
+}
+
+.footer-socials img {
+  width: 24px;
+  height: 24px;
+  margin: 0 8px;
+  filter: brightness(0) invert(1);
+  transition: 0.3s;
+}
+
+.footer-socials img:hover {
+  transform: scale(1.1);
+}
+.list-anime-search{
+	font-family:'Open sans condensed',sans-serif!important;
+	list-style: none; 
+	list-style-position: inside; 
+	padding:8px; 
+	font-size:1rem;
+}
+.list-anime-search-icono{
+	width:13px;height:13px;
+}
+.list-anime-search{
+	display:flex;
+}
+/* ==========================
+   RESPONSIVE (TABLET / MOBILE)
+========================== */
+@media (max-width: 1024px) {
+  .anime-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+}
+@media (max-width: 768px) {
+	.nav-menu li {
+  padding-left: 5px;
+}
+	.section-title {
+  font-size: 1rem;
+  padding-left: 0px;
+}
+	.mobile-menu-toggle img {
+  width: 35px;
+  height: 35px;
+}
+	#jujutsu {
+  right: 45px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.search-wrapper{
+  width: 100%;
+  padding:0px;
+  max-width: 676px;
+}
+#conResu {
+  top: 59px;
+  left: 0px; border-radius: 4px;
+  height:auto!important;
+  overflow:hidden!important;
+}
+.list-anime-search{
+	font-size:0.95rem;
+	padding:6px;display:flex;
+}
+.list-anime-search p{
+	
+  -ms-text-overflow:ellipsis;
+	text-overflow:ellipsis;
+	overflow:hidden;
+	white-space:nowrap;
+}
+.list-anime-search-icono{
+	width:13px;height:13px;
+}
+  /* Sidebar */
+  .sidebar {
+	  margin-top: 54px;
+	   height: calc(100% - 47px);
+    transform: translateX(-100%);
+    width: 200px;
+  }
+
+  .sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .main-header {
+    background: rgba(15, 15, 15, 1);
+    height: 55px;
+  }
+
+  .header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 23px 28px;
+}
+
+
+.mobile-menu-toggle {
+  display: flex;margin-top:5px;
+  position: absolute;
+  left: 12px; /* ?? lo fija al borde izquierdo */
+}
+
+.mobile-search-toggle {
+  display: flex;
+  position: absolute;
+  right: 12px; /* ?? lo fija al borde derecho */
+  align-items: center;
+  justify-content: center;
+  background: #262626;
+  border: none;
+  border-radius:4px;
+  cursor: pointer;
+  padding: 0px;
+  width: 32px;
+  margin-top:8px;
+  height: 32px;
+}
+.mobile-search-toggle img {
+  width: 19px;
+  height: 19px;
+}
+
+.logo-link {
+  position: absolute;
+  left: 50%;
+  top:9px;
+  transform: translateX(-50%);
+}
+
+.logo-link img {
+  width: 130px;
+}
+
+
+
+  .search-container,
+  .user-info {
+    display: none;
+  }
+
+  footer {
+  position: fixed;
+  display: block;    
+  justify-content: center;
+  align-items: center;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  
+  padding: 8px 0;
+  border-top: 1px solid #222;
+  z-index: 300;
+  color: #fff;
+  background: rgba(15, 15, 15, 1);
+}
+
+
+  .footer-socials img {
+    width: 18px;
+    height: 18px;
+    margin: 2px 4px;
+  }
+footer p{
+	font-size:0.80em; font-weight: 600; 
+  color: #EBEBEB;
+}
+  .copy {
+    display: none;
+  }
+
+  #espFoo {
+    padding: 60px 15px 60px 15px;
+  }
+
+  .anime-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
+  /* Búsqueda móvil activa */
+  .mobile-search-wrapper {
+	  border-top:1px solid #000;
+    display: none;
+    padding: 3px 15px;
+    background: #141414;
+  }
+
+  .mobile-search-wrapper.active {
+    display: flex; 
+    width: 100%; 
+    border-radius: 0;
+    overflow: hidden;
+  }
+
+  .mobile-search-wrapper.active .search-container {
+    display: block;
+	 border-radius: 0px;
+   width: 95%;
+	padding:0px; margin:0 auto;
+	height:32px;
+    background: #1f1f1f;
+  }
+
+  .mobile-search-wrapper.active .search-container input {
+    margin:0px;
+    width: 100%;
+    padding: 6px;
+	height:32px;
+    border-radius: 4px;
+  }
+
+  .mobile-search-wrapper.active .search-btn {
+    display: none; 
+  }
+}
+
+@media (max-width: 480px) {
+  .anime-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
+  .anime-card {
+    border-radius: 6px;
+  }
+}
